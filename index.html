@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bienvenida | Importadora Mundo del Interior</title>
+  <title>Intro | Importadora Mundo del Interior</title>
   <style>
     :root {
       --bg: #111827;
-      --card: #1f2937;
       --text: #f9fafb;
-      --muted: #9ca3af;
+      --muted: #d1d5db;
       --accent: #25d366;
     }
 
@@ -21,7 +20,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       padding: 20px;
       background: var(--bg);
       color: var(--text);
@@ -29,94 +28,103 @@
       text-align: center;
     }
 
-    .marco {
+    .video-box {
       width: 100%;
-      max-width: 480px;
-      aspect-ratio: 4 / 3;
+      max-width: 520px;
+      aspect-ratio: 16 / 9;
       border-radius: 18px;
       overflow: hidden;
-      background: var(--card);
+      background: #000;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .marco img {
+    .video-box video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      opacity: 1;
-      transition: opacity 0.35s ease, transform 4s ease-in-out;
-      animation: zoomSuave 5s ease-in-out infinite alternate;
     }
 
-    @keyframes zoomSuave {
-      from { transform: scale(1); }
-      to   { transform: scale(1.07); }
+    .acciones {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .titulo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .btn-entrar {
-      margin-top: 4px;
-      padding: 10px 22px;
+    .btn {
+      padding: 10px 20px;
       border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .btn-saltar {
       background: var(--accent);
       color: #052e16;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 0.92rem;
+    }
+
+    .btn-audio {
+      background: #374151;
+      color: var(--text);
+    }
+
+    .nota {
+      color: var(--muted);
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
 
-  <div class="marco">
-    <img id="fotoBienvenida" src="saludo.jpg" alt="Importadora Mundo del Interior Sucursal">
+  <div class="video-box">
+    <video id="videoIntro" autoplay muted playsinline preload="auto" poster="saludo.jpg">
+      <source src="intro.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
   </div>
 
-  <div class="titulo">IMPORTADORA MUNDO DEL INTERIOR · SUCURSAL</div>
-  <p class="sub">Entrando a la página principal en <span id="cuenta">5</span> s...</p>
+  <p class="nota">Cargando sucursal...</p>
 
-  <a class="btn-entrar" href="sucursal.html">Entrar ahora</a>
+  <div class="acciones">
+    <button id="btnAudio" class="btn btn-audio" type="button">Activar sonido</button>
+    <a class="btn btn-saltar" href="sucursal.html">Saltar intro</a>
+  </div>
 
   <script>
-    // Alterna entre las imágenes ya subidas en el repo
-    const imagenes = ["saludo.jpg", "saludos.jpeg"];
-    let idx = 0;
-    const img = document.getElementById("fotoBienvenida");
-
-    setInterval(() => {
-      idx = (idx + 1) % imagenes.length;
-      img.style.opacity = "0";
-      setTimeout(() => {
-        img.src = imagenes[idx];
-        img.style.opacity = "1";
-      }, 300);
-    }, 2400);
-
-    // Redirección automática a sucursal.html
-    let segundos = 5;
     const destino = "sucursal.html";
-    const cuenta = document.getElementById("cuenta");
+    const video = document.getElementById("videoIntro");
+    const btnAudio = document.getElementById("btnAudio");
 
-    const intervalo = setInterval(() => {
-      segundos--;
-      cuenta.textContent = Math.max(segundos, 0);
-      if (segundos <= 0) {
-        clearInterval(intervalo);
-        window.location.replace(destino);
+    // 1. Al terminar el video, ir a sucursal.html
+    video.addEventListener("ended", () => {
+      window.location.replace(destino);
+    });
+
+    // 2. Respaldo por si el video falla o no puede reproducirse
+    const respaldoTimer = setTimeout(() => {
+      window.location.replace(destino);
+    }, 12000); // Ajusta según la duración de tu video + margen
+
+    video.addEventListener("error", () => {
+      clearTimeout(respaldoTimer);
+      window.location.replace(destino);
+    });
+
+    // 3. Botón opcional para activar audio tras toque del usuario
+    btnAudio.addEventListener("click", async () => {
+      video.muted = false;
+      try {
+        await video.play();
+        btnAudio.textContent = "Sonido activado";
+      } catch {
+        btnAudio.textContent = "Sin audio disponible";
       }
-    }, 1000);
+    });
   </script>
 </body>
 </html>
