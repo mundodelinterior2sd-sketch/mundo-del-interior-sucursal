@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida | Importadora Mundo del Interior</title>
+  <style>
+    :root {
+      --bg: #111827;
+      --card: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+
+    .marco {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .marco img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 1;
+      transition: opacity 0.35s ease, transform 4s ease-in-out;
+      animation: zoomSuave 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomSuave {
+      from { transform: scale(1); }
+      to   { transform: scale(1.07); }
+    }
+
+    .titulo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn-entrar {
+      margin-top: 4px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="marco">
+    <img id="fotoBienvenida" src="saludo.jpg" alt="Importadora Mundo del Interior Sucursal">
+  </div>
+
+  <div class="titulo">IMPORTADORA MUNDO DEL INTERIOR · SUCURSAL</div>
+  <p class="sub">Entrando a la página principal en <span id="cuenta">5</span> s...</p>
+
+  <a class="btn-entrar" href="sucursal.html">Entrar ahora</a>
+
+  <script>
+    // Alterna entre las imágenes ya subidas en el repo
+    const imagenes = ["saludo.jpg", "saludos.jpeg"];
+    let idx = 0;
+    const img = document.getElementById("fotoBienvenida");
+
+    setInterval(() => {
+      idx = (idx + 1) % imagenes.length;
+      img.style.opacity = "0";
+      setTimeout(() => {
+        img.src = imagenes[idx];
+        img.style.opacity = "1";
+      }, 300);
+    }, 2400);
+
+    // Redirección automática a sucursal.html
+    let segundos = 5;
+    const destino = "sucursal.html";
+    const cuenta = document.getElementById("cuenta");
+
+    const intervalo = setInterval(() => {
+      segundos--;
+      cuenta.textContent = Math.max(segundos, 0);
+      if (segundos <= 0) {
+        clearInterval(intervalo);
+        window.location.replace(destino);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
