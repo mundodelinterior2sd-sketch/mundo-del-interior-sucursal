@@ -494,7 +494,148 @@
       <h1>IMPORTADORA MUNDO DEL INTERIOR</h1>
       <span class="badge">SUCURSAL</span>
     </header>
+<section class="horario-card" aria-label="Horario de atención">
+  <div class="horario-header">
+    <div>
+      <h3 class="horario-titulo">Horario de atención</h3>
+      <p class="horario-sub">Importadora Mundo del Interior · Sucursal</p>
+    </div>
+    <span id="estadoHorario" class="estado-badge">Verificando...</span>
+  </div>
 
+  <ul id="listaHorario" class="horario-lista">
+    <li data-dia="1"><span>Lunes</span><strong>08:30 am - 06:00 pm</strong></li>
+    <li data-dia="2"><span>Martes</span><strong>08:30 am - 06:00 pm</strong></li>
+    <li data-dia="3"><span>Miércoles</span><strong>08:30 am - 06:00 pm</strong></li>
+    <li data-dia="4"><span>Jueves</span><strong>08:30 am - 06:00 pm</strong></li>
+    <li data-dia="5"><span>Viernes</span><strong>08:30 am - 06:00 pm</strong></li>
+    <li data-dia="6"><span>Sábado</span><strong>08:30 am - 06:00 pm</strong></li>
+    <li data-dia="0"><span>Domingo</span><strong>09:00 am - 02:00 pm</strong></li>
+  </ul>
+</section>
+
+<style>
+  .horario-card {
+    background: #dadddc;
+    color: #111827;
+    border: 1px solid rgba(17, 24, 39, 0.12);
+    border-radius: 18px;
+    padding: 18px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .horario-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .horario-titulo {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .horario-sub {
+    font-size: 0.82rem;
+    color: #4b5563;
+    margin: 2px 0 0;
+  }
+
+  .estado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .estado-badge.abierto {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+
+  .estado-badge.cerrado {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+  .horario-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .horario-lista li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .horario-lista li.hoy {
+    background: #111827;
+    color: #f9fafb;
+    font-weight: 600;
+    transform: translateX(3px);
+  }
+
+  .horario-lista li.hoy span::after {
+    content: " · Hoy";
+    font-size: 0.76rem;
+    color: #86efac;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  (() => {
+    const horarios = {
+      1: { inicio: 8 * 60 + 30, fin: 18 * 60 }, // Lunes
+      2: { inicio: 8 * 60 + 30, fin: 18 * 60 }, // Martes
+      3: { inicio: 8 * 60 + 30, fin: 18 * 60 }, // Miércoles
+      4: { inicio: 8 * 60 + 30, fin: 18 * 60 }, // Jueves
+      5: { inicio: 8 * 60 + 30, fin: 18 * 60 }, // Viernes
+      6: { inicio: 8 * 60 + 30, fin: 18 * 60 }, // Sábado
+      0: { inicio: 9 * 60,      fin: 14 * 60 }  // Domingo
+    };
+
+    const ahora = new Date();
+    const diaActual = ahora.getDay();
+    const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes();
+
+    // Resaltar día de hoy
+    document.querySelectorAll("#listaHorario li").forEach((li) => {
+      if (Number(li.dataset.dia) === diaActual) {
+        li.classList.add("hoy");
+      }
+    });
+
+    // Calcular si está abierto ahora
+    const tramo = horarios[diaActual];
+    const abierto = minutosActuales >= tramo.inicio && minutosActuales < tramo.fin;
+
+    const badge = document.getElementById("estadoHorario");
+    badge.classList.add(abierto ? "abierto" : "cerrado");
+    badge.textContent = abierto ? "● Abierto ahora" : "● Cerrado ahora";
+  })();
+</script>
     <!-- Dirección -->
     <section class="card" aria-labelledby="dir-title">
       <div class="card-header">
